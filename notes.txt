@@ -1,0 +1,7 @@
+source .venv/bin/activate
+python main.py
+print(json.dumps(response.text, indent=2))
+print(vars(response))
+print(response.json()["access_token"])
+print(json.dumps(response.json(), indent=2))
+pprint(vars(response))
