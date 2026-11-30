@@ -1,5 +1,6 @@
 import sys
 import argparse
+import json
 from graph_client import GraphClient, AuthError
 
 
@@ -17,7 +18,11 @@ def main():
         print(f"Auth Failed! {e}")
         sys.exit(1)
 
-    graph_client.get_all_users()
+    # users = graph_client.get_all_users()
+    # print(json.dumps(users, indent=2))
+    user = graph_client.get_user("albert.einstein@pwn2.cloud")
+    # user = graph_client.get_user("b63f4951-7c44-4d98-9e65-ca67e6d12453")
+    print(json.dumps(user, indent=2))
 
 
 if __name__ == "__main__":

@@ -3,12 +3,9 @@ import json
 import requests
 from pprint import pprint
 from dotenv import load_dotenv
+from errors import AuthError, GraphError
 
 load_dotenv()
-
-
-class AuthError(Exception):
-    """Raised when we can't get a token."""
 
 
 class GraphClient:
@@ -56,15 +53,25 @@ class GraphClient:
 
         return self.token
 
-    def get_all_users(self):
+    def _get(self, path: str, params: dict[str, str] | None = None) -> dict[str, any]:
         try:
             response = requests.get(
-                f"{self.base_url}/users",
+                f"{self.base_url}{path}",
                 headers={"Authorization": f"Bearer {self.token}"},
+                params=params,
                 timeout=30,
             )
-        except requests.RequestException as e:
-            AuthError(f"Failed to fetch all users: {e}")
 
-        # print(json.dumps(response.json(), indent=2))
+        except requests.RequestException as e:
+            raise GraphError(f"GET [{path}] failed: {e}") from e
+
+        if not response.ok:
+            raise GraphError(f"GET {path} -> {response.status_code} {response.text}")
+
         return response.json()
+
+    def get_all_users(self) -> list[dict[str, any]]:
+        return self._get("/users")["value"]
+
+    def get_user(self, upn: str):
+        return self._get(f"/users/{upn}")
