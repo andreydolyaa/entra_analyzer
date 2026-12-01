@@ -75,3 +75,9 @@ class GraphClient:
 
     def get_user(self, upn: str):
         return self._get(f"/users/{upn}")
+
+    def get_user_signings(self, user_id): 
+        return self._get(f"/auditLogs/signIns/{user_id}")
+
+    def get_directory_audits(self):
+        return self._get(f"/auditLogs/directoryaudits")

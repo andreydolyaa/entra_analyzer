@@ -20,9 +20,13 @@ def main():
 
     # users = graph_client.get_all_users()
     # print(json.dumps(users, indent=2))
-    user = graph_client.get_user("albert.einstein@pwn2.cloud")
+    # user = graph_client.get_user("albert.einstein@pwn2.cloud")
     # user = graph_client.get_user("b63f4951-7c44-4d98-9e65-ca67e6d12453")
-    print(json.dumps(user, indent=2))
+    # print(json.dumps(user, indent=2))
+    # user_logins = graph_client.get_user_signings("b63f4951-7c44-4d98-9e65-ca67e6d12453")
+    # print(json.dumps(user_logins, indent=2))
+    directory_audits =  graph_client.get_directory_audits()
+    print(json.dumps(directory_audits, indent=2))
 
 
 if __name__ == "__main__":
